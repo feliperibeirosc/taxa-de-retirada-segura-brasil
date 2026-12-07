@@ -1,0 +1,19 @@
+# Vão para o repositório só o código, os dados públicos, os resultados e o simulador pronto.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/simulador.html
+!/codigo/
+
+# A ANBIMA restringe a redistribuição dos índices, e a página de Damodaran é de terceiros: o baixar_dados.py busca os dois.
+codigo/dados/anbima_*.xls
+codigo/dados/damodaran.html
+
+# Voz, trilha e efeitos dos vídeos; cópia do site publicado; configuração da hospedagem.
+codigo/audio/
+codigo/publicar/site/
+codigo/publicar/.wrangler/
+codigo/publicar/wrangler.jsonc
+
+__pycache__/

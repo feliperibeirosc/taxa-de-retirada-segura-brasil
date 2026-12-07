@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu dinheiro dura?</title>
+<meta name="description" content="Responda 4 perguntas e veja se o seu dinheiro duraria até o fim da aposentadoria, com dados do Brasil.">
+<meta name="theme-color" content="#040506">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Meu dinheiro dura?">
+<meta property="og:description" content="Quanto tirar por mês sem o dinheiro acabar? Responda 4 perguntas e veja, com dados do Brasil. De graça e sem cadastro.">
+<meta property="og:url" content="https://aposentadoria.moonphase.com.br/">
+<meta property="og:image" content="https://aposentadoria.moonphase.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040506'/%3E%3Cg fill='%23f4f4f1' transform='translate(6 2.5)'%3E%3Ccircle cx='10' cy='6' r='4.6'/%3E%3Cpath d='M2 24v-5.2C2 14.6 5.4 12.4 10 12.4s8 2.2 8 6.4V24a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 24Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* Sistema visual do projeto Moonphase: Outfit, Inter e Geist Mono, quase preto, fios finos, figuras em pontos.
+   Cada pessoa acesa é 1 em cada 100 simulações em que o dinheiro durou até o fim. */
+%%FONTES%%
+:root{--d:Outfit,ui-sans-serif,system-ui,sans-serif;--c:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;--m:"Geist Mono",ui-monospace,Consolas,monospace;--out:cubic-bezier(.16,1,.3,1);
+color-scheme:light;--bg:#f6f6f3;--bg2:#fff;--s2:rgba(10,10,12,.045);--line:rgba(10,10,12,.1);--line2:rgba(10,10,12,.28);--text:#0a0a0b;--t2:#55575e;--faded:#85868b;--ib:#0a0a0b;--it:#f8f8f5;--dot:#0d0d0e;--dot-scale:.42;--glow:rgba(120,170,255,.3);--band:#d9e3f6}
+:root[data-theme=dark]{color-scheme:dark;--bg:#040506;--bg2:#0b0c0e;--s2:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.24);--text:#f4f4f1;--t2:#a6a8b0;--faded:#6a6d76;--ib:#f4f4f1;--it:#050506;--dot:#f1f1ec;--dot-scale:.5;--glow:rgba(40,110,255,.26);--band:#15233f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--c);font-feature-settings:'ss01','cv11';-webkit-font-smoothing:antialiased;overflow-x:clip}
+.w{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2{font-family:var(--d);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,4.3vw,56px);line-height:1;letter-spacing:-.045em}
+h2{font-size:clamp(30px,3.2vw,44px);line-height:1.02;letter-spacing:-.035em}
+h1 span,h2 span{color:var(--faded);display:block}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:8px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:9px 10px 9px 22px;border:1px solid var(--line);border-radius:999px;background:var(--s2);font-weight:550;font-size:15px}
+.nav span{white-space:nowrap}
+.nav div{display:flex;gap:8px}
+.bt{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;background:none;color:inherit;font:550 15px var(--c);cursor:pointer;white-space:nowrap;text-decoration:none}
+.bt:hover{background:var(--s2)}
+header{position:relative;padding-block:clamp(24px,2.4vw,34px) clamp(20px,2vw,28px);display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+header p{margin:0;color:var(--t2);font-size:16px}
+.k{font:450 13px/1.3 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin:0}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
+form,#res,.cx{border:1px solid var(--line);border-radius:28px;background:var(--bg2);padding:clamp(20px,2.6vw,34px)}
+form{display:grid;gap:20px;align-content:start}
+label.t,legend{display:block;font-weight:550;margin-bottom:8px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+.din{display:flex;align-items:center;border:1px solid var(--line2);border-radius:18px;background:var(--s2);padding-left:18px;color:var(--t2)}
+.din:focus-within{outline:2px solid var(--text)}
+.din input{border:0;background:none;color:var(--text);font:500 28px var(--d);letter-spacing:-.025em;width:100%;height:58px;padding:0 12px;outline:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line2);border-radius:999px;padding:4px;background:var(--s2)}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:999px;cursor:pointer;font-weight:500;transition:background-color .3s,color .3s}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:hover{background:var(--s2)}
+.seg label:has(:checked){background:var(--ib);color:var(--it);font-weight:600}
+.seg label:has(:focus-visible){outline:2px solid var(--text);outline-offset:2px}
+.aj{font-size:15px;color:var(--t2);margin:8px 0 0;line-height:1.42}
+.ck{display:flex;gap:12px;align-items:center;font-weight:550;min-height:44px;cursor:pointer}
+.ck input{width:24px;height:24px;accent-color:var(--ib);margin:0;flex:none}
+#res{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:20px}
+#res::before{content:'';position:absolute;z-index:-1;right:-25%;top:-45%;width:95%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
+#res::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 1.4px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(to left,#000,transparent 70%);mask-image:linear-gradient(to left,#000,transparent 70%)}
+.abre{margin:0;color:var(--t2)}
+.topo{display:flex;align-items:center;gap:8px 22px}
+#num{font:500 clamp(92px,10vw,148px)/.8 var(--d);letter-spacing:-.06em;margin-left:-.04em;padding-right:.05em;flex:none}
+#de{font:500 clamp(22px,2.3vw,31px)/1.12 var(--d);letter-spacing:-.025em;text-wrap:balance}
+.gente{display:block;width:100%;height:auto;fill:var(--dot)}
+.gente g{transition:opacity .5s}
+.gente g.f{fill:none;stroke:var(--text);stroke-width:1.6;opacity:.38}
+.g10{display:none}
+#frase{margin:0;max-width:none;font-size:18px}
+#sel{margin:auto 0 0;border-radius:20px;border:1px solid var(--line2);padding:16px 20px;max-width:none;font:500 clamp(19px,1.7vw,22px)/1.3 var(--d);letter-spacing:-.015em}
+#sel:empty{display:none}
+#exata{margin:0;font-size:15px;color:var(--t2);max-width:none}
+.mais summary{padding:4px 0;font:550 16px var(--c);letter-spacing:0}
+.mais summary::after{width:32px;height:32px;font-size:20px}
+.mais,.mais:last-child{border:1px solid var(--line);border-radius:18px;padding:10px 16px}
+.mais[open]>div{display:grid;gap:18px;padding:14px 0 8px}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ib);color:var(--it);font:600 14px var(--c);margin-right:10px}
+.bar{grid-column:1/-1;height:10px;border-radius:5px;background:var(--s2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--dot);transition:width .5s var(--out)}
+th small{display:block;font:400 15px/1.35 var(--c);letter-spacing:0;color:var(--t2);margin-top:3px}
+.est tr.on th::before{display:none}
+.tcab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 48px;align-items:end}
+#tq{margin:0;max-width:none;color:var(--t2);text-align:right}
+#tq b{display:block;font:500 clamp(30px,4.2vw,54px)/1.04 var(--d);letter-spacing:-.045em;color:var(--text)}
+#esc{margin:26px 0 22px}
+.tr{position:relative;padding-top:54px}
+.tr>.zs{display:flex;gap:3px;height:22px;border-radius:11px;overflow:hidden}
+.z1{background:var(--dot)}
+.z2{background:#4670cc}
+.z3{background:var(--line2);flex:1}
+.vc{position:absolute;top:0;height:84px;width:3px;border-radius:2px;box-shadow:0 0 0 3px var(--bg2);background:var(--text);transition:left .5s var(--out)}
+.vc span{position:absolute;top:0;left:0;transform:translateX(var(--x));background:var(--ib);color:var(--it);border-radius:99px;padding:5px 14px;font-weight:600;font-size:15px;line-height:1.5;white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:15px;color:var(--t2);max-width:none}
+.lg i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.ver{margin:12px 0 0;max-width:none;font-size:18px}
+#ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#ops>div{border:1px solid var(--line);border-radius:22px;background:var(--s2);padding:20px;display:grid;gap:4px;align-content:start;font-weight:550;line-height:1.35}
+#ops b{font:500 clamp(28px,3vw,40px)/1.1 var(--d);letter-spacing:-.04em;margin-top:6px}
+#ops small{font-size:15px;font-weight:400;color:var(--t2)}
+#ops .bt{justify-content:center;margin-top:12px}
+.pe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pe p{margin:0}
+#vids{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#vids button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:inherit;font:550 16px/1.25 var(--c);text-align:left;cursor:pointer;overflow:hidden;transition:transform .5s var(--out),border-color .3s}
+#vids button:hover{transform:translateY(-3px);border-color:var(--line2)}
+#vids .ca{display:block;position:relative;background:#040506}
+#vids img{display:block;width:100%;height:auto;aspect-ratio:6/7;object-fit:cover}
+#vids .ca::after{content:'';position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:#f4f4f1 linear-gradient(#050506,#050506) 16px 50%/0 0 no-repeat}
+#vids .ca::before{content:'';position:absolute;z-index:1;left:27px;bottom:24px;border:8px solid transparent;border-left:13px solid #050506;border-right:0}
+#vids .tx{display:block;padding:14px 14px 16px}
+#vids small{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--t2)}
+#dlg{border:0;padding:0;background:none;color:#f4f4f1;max-width:none;max-height:none;margin:auto}
+#dlg[open]{display:grid;gap:10px;justify-items:center}
+#dlg::backdrop{background:rgba(2,3,4,.97)}
+#dlg p{margin:0;font:500 20px/1.2 var(--d);text-align:center}
+#dlg video{display:block;height:min(calc(100dvh - 130px),calc((100vw - 24px)*16/9));aspect-ratio:9/16;border-radius:22px;background:#000}
+#dlg div{display:flex;gap:8px}
+#dlg .bt{border-color:#ffffff55;background:#15171b}
+#dlg .bt:disabled{opacity:.35;cursor:default}
+td small{display:block;font:400 14px var(--c);letter-spacing:0;color:var(--t2)}
+#tab span{white-space:nowrap}
+#tab i{font-style:normal}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;margin-top:14px}
+.fig{position:relative;height:330px;margin-top:14px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+svg text{font:14px var(--c);fill:var(--t2)}
+svg text.k2{fill:var(--text);font-weight:600;paint-order:stroke;stroke:var(--band);stroke-width:5px}
+#ano{width:100%;height:36px;margin:0;accent-color:var(--ib)}
+#dica{min-height:3em;font-size:15px;color:var(--t2);margin:4px 0 0}
+.lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:center;font-weight:550}
+.lin b{font:500 28px/1 var(--d);letter-spacing:-.03em;white-space:nowrap}
+.lin small{font-size:15px;font-weight:400;color:var(--t2);display:block;line-height:1.35}
+.resp{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px 44px;align-items:center;background:radial-gradient(70% 160% at 20% 0,var(--glow),transparent),var(--bg2)}
+#resp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#resp div{font-size:16px;color:var(--t2);line-height:1.35}
+#resp b{display:block;font:500 clamp(27px,3.3vw,44px)/1.05 var(--d);letter-spacing:-.04em;color:var(--text);white-space:nowrap}
+#respx{margin:0;font-size:15px;color:var(--t2)}
+.chama{margin:34px 0 8px}
+section{padding-block:clamp(64px,8vw,110px) 0}
+.cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:26px}
+.cab p{margin:0;color:var(--t2)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:17px 8px;border-top:1px solid var(--line);white-space:nowrap;font:500 clamp(16px,1.9vw,23px)/1.2 var(--d);letter-spacing:-.015em}
+th:first-child{text-align:left;white-space:normal;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead th{border:0;color:var(--t2);padding-block:0 12px;font:450 15px var(--c);letter-spacing:0}
+tbody tr{color:var(--t2)}
+tr.on{color:var(--text)}
+tr.on th::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot);margin-right:10px}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px;align-items:start}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;cursor:pointer;list-style:none;font:500 clamp(20px,2vw,26px)/1.2 var(--d);letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);font:300 25px/1 var(--c);transition:transform .5s var(--out)}
+details[open] summary::after{transform:rotate(45deg);background:var(--ib);color:var(--it)}
+details p{color:var(--t2)}
+details b{color:var(--text)}
+details p:last-child{padding-bottom:14px}
+footer{margin-top:clamp(56px,7vw,90px);border-top:1px solid var(--line);padding-block:24px 40px;color:var(--t2);font-size:15px}
+#mini{display:none}
+@media(max-width:900px){
+header,main,.duo,.cab,.faq,.resp,.tcab,.pe{grid-template-columns:minmax(0,1fr)}
+#tq{text-align:left}
+#vids{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mini{display:block;position:fixed;inset:auto 12px 12px;border-radius:999px;background:var(--ib);color:var(--it);padding:14px 16px;font-weight:600;font-size:16px;line-height:1.2;text-align:center;text-decoration:none;transform:translateY(160%);transition:transform .5s var(--out);z-index:5}
+#mini.v{transform:none}
+footer{padding-bottom:90px}
+}
+@media(max-width:600px){#ops{grid-template-columns:minmax(0,1fr)}#ops>div{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:16px}#ops>div>*{grid-column:1}#ops .bt{grid-column:2;grid-row:1/4;margin:0}#vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#resp{grid-template-columns:1fr;gap:12px}#resp div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-direction:row-reverse}.lin{gap:12px}.lin b{font-size:21px}.g20{display:none}.g10{display:block;max-width:300px}.lin small{font-size:14px}th,td{padding-inline:4px;white-space:normal}#tab i{display:none}#tab small{font-size:13px}.tb{table-layout:fixed}.tb th:first-child{width:21%}.fig{height:280px}.nav{padding-left:18px;font-size:14px}.nav .bt{padding:0 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w"><div class="nav"><span>Meu dinheiro dura?</span><div><a class="bt" id="lvid" href="#videos">Vídeos</a><button id="tema" class="bt" type="button">Tema claro</button></div></div></div>
+<noscript><p class="w" style="margin-top:16px;max-width:none">Este simulador faz as contas no seu aparelho e precisa do JavaScript ligado no navegador.</p></noscript>
+<header class="w">
+<h1><span>Quanto tirar por mês</span> sem o dinheiro acabar?</h1>
+<p>Nos Estados Unidos, a dica é tirar 4% das economias no primeiro ano da aposentadoria. Nós calculamos o número do Brasil.</p>
+</header>
+<div class="w"><div class="cx resp"><div id="resp"></div><p id="respx"></p></div>
+<h2 class="chama"><span>E para você?</span> Responda 4 perguntas.</h2>
+<p class="aj" style="margin:0 0 18px">O simulador mostra o que aconteceria com 100 pessoas que fizessem o mesmo plano que o seu. É de graça e não guarda nada do que você digita.</p></div>
+
+<main class="w">
+<form id="f" autocomplete="off">
+<div><label class="t" for="pat"><span class="n">1</span>Quanto você vai ter guardado?</label><div class="din">R$<input id="pat" inputmode="decimal" value="300.000"></div></div>
+<div><label class="t" for="gas"><span class="n">2</span>Quanto quer tirar por mês?</label><div class="din">R$<input id="gas" inputmode="decimal" value="1.000"></div><p class="aj" id="taxa"></p></div>
+<fieldset><legend><span class="n">3</span>Por quantos anos o dinheiro precisa durar?</legend><div class="seg" id="anos"></div><p class="aj" id="idade"></p></fieldset>
+<fieldset><legend><span class="n">4</span>Quanto do dinheiro fica na bolsa?</legend><div class="seg" id="peso"></div><p class="aj" id="cartx"></p></fieldset>
+<details class="mais"><summary>Mais opções</summary><div>
+<fieldset><legend>Como você vai tirar o dinheiro?</legend><div class="seg"><label><input type="radio" name="flx" id="flx0" value="0" checked>Valor fixo</label><label><input type="radio" name="flx" id="flx1" value="1">Valor flexível</label></div><p class="aj" id="regra"></p></fieldset>
+<div><label class="ck"><input type="checkbox" id="liq" checked>Descontar impostos e taxas</label><p class="aj" style="margin:0">Imposto de 15% sobre o ganho e taxa de 0,5% ao ano.</p></div>
+</div></details>
+</form>
+<div id="res">
+<p class="abre">Se 100 pessoas fizessem este plano:</p>
+<div class="topo" aria-live="polite"><span id="num"></span><div id="de"></div></div>
+<div id="gente"></div>
+<p id="frase"></p>
+<p id="sel"></p>
+<p id="exata"></p>
+</div>
+</main>
+
+<div class="w" style="margin-top:14px"><div class="cx tirar">
+<div class="tcab"><h2><span>Quanto dá</span> para tirar?</h2><p id="tq"></p></div>
+<div id="esc"></div>
+<div id="ops"></div>
+<div class="pe"><p id="r4"></p><p id="meta"></p></div>
+</div></div>
+
+<section class="w" id="videos">
+<div class="cab"><h2><span>Entenda em</span> seis vídeos curtos.</h2><p>Todos têm narração e legendas. O vídeo 4 traz o resultado da pesquisa.</p></div>
+<div id="vids"></div>
+</section>
+<dialog id="dlg" aria-labelledby="vtit"><p id="vtit"></p><video id="vid" controls playsinline></video><div><button class="bt" id="vant" type="button">Anterior</button><button class="bt" id="vprox" type="button">Próximo</button><button class="bt" id="vfim" type="button">Fechar</button></div></dialog>
+
+<section class="w"><div class="duo">
+<div class="cx">
+<h2><span>O que acontece com o dinheiro</span> ao longo dos anos</h2>
+<p class="aj">A linha mostra o resultado do meio. A faixa mostra 90 de cada 100 pessoas: ficam de fora as 5 com mais sorte e as 5 com menos sorte em cada ano. Tudo em dinheiro de hoje.</p>
+<div class="fig"><svg id="g" role="img" aria-label="Gráfico do dinheiro ao longo dos anos"></svg></div>
+<label class="t" for="ano" style="margin:12px 0 0">Escolha o ano</label><input type="range" id="ano" min="0" max="30" value="30">
+<p id="dica" aria-live="polite"></p>
+</div>
+<div class="cx">
+<h2><span>E se os juros</span> caírem?</h2>
+<p class="aj" style="margin-bottom:16px">No passado, os juros no Brasil foram muito altos, e isso ajudou quem tinha dinheiro guardado. Pode não ser assim no futuro. Veja para quantas pessoas o seu plano dura em três situações.</p>
+<div id="jur"></div>
+</div>
+</div></section>
+
+<section class="w">
+<div class="cab"><h2><span>De cada R$&nbsp;100 mil,</span> quanto dá para tirar por mês?</h2>
+<p>O valor maior é para juros como a média de 1994 a 2026. O menor, para juros 2 pontos abaixo dela. É quanto tirar no começo; depois, o valor só acompanha a inflação. Já com impostos e taxas. O alerta mostra a porcentagem com juros como os de 2010 para cá.</p></div>
+<table class="tb"><thead><tr><th>Dinheiro na bolsa</th><th>Para durar 30 anos</th><th>40 anos</th><th>50 anos</th></tr></thead><tbody id="tab"></tbody></table>
+</section>
+
+<section class="w">
+<div class="cab"><h2><span>O que dizem</span> outros estudos?</h2><p>Cada estudo faz a conta de um jeito. A comparação serve para dar uma ideia, e não para escolher o maior número.</p></div>
+<table class="est"><tbody>
+<tr><th scope="row">Estados Unidos<small>Bengen (1994): 30 anos, de 50% a 75% em ações</small></th><td>4%</td></tr>
+<tr><th scope="row">38 países desenvolvidos<small>Anarkulova e outros (2025): casal de 65 anos, 5% de risco de o dinheiro acabar</small></th><td>cerca de 2,3%</td></tr>
+<tr><th scope="row">Brasil<small>Pereira e Perlin (2023): de 10 a 30 anos, tudo em renda fixa</small></th><td>5%</td></tr>
+<tr class="on"><th scope="row">Brasil, este projeto<small>30 anos, tudo em renda fixa, já com impostos e taxas</small></th><td id="nosso"></td></tr>
+</tbody></table>
+</section>
+
+<section class="w faq">
+<h2><span>Dúvidas</span> comuns.</h2>
+<div>
+<details open><summary>O que é a regra dos 4%?</summary><p>É uma dica que nasceu nos Estados Unidos: no primeiro ano da aposentadoria, tire 4% do que você guardou. Nos anos seguintes, aumente esse valor só para acompanhar a inflação.</p><p>Exemplo: quem tem R$&nbsp;300 mil tira R$&nbsp;12 mil no primeiro ano, ou R$&nbsp;1.000 por mês. Este projeto calculou qual é o número do Brasil.</p></details>
+<details><summary>O que é “passar no teste”?</summary><p>É quando o dinheiro dura até o fim para pelo menos 95 de cada 100 pessoas. O maior valor que passa tem um nome técnico: <b>taxa de retirada segura</b>. “Segura” quer dizer com pouco risco, e não sem risco.</p></details>
+<details><summary>Como vocês fizeram a conta?</summary><p>O computador sorteia pedaços da história do Brasil, com a bolsa, os juros e a inflação de cada mês, e monta 10 mil futuros possíveis. Isso se chama simulação. Em cada futuro, ele tira o seu dinheiro todo mês e vê se dura até o fim. Aqui, mostramos o resultado como se fossem 100 pessoas.</p></details>
+<details><summary>Posso confiar no resultado?</summary><p>Ele serve para comparar planos, não para prever o futuro. Temos só 32 anos de dados, e ninguém sabe como serão os juros e a bolsa daqui para a frente.</p><p>A conta também não inclui a aposentadoria do INSS, gastos de surpresa nem quantos anos cada pessoa vai viver. O imposto é simplificado.</p></details>
+<details><summary>O que são renda fixa, bolsa, juros e inflação?</summary><p><b>Renda fixa:</b> você empresta dinheiro ao governo ou a um banco e recebe juros. Aqui, usamos a taxa Selic, a mesma do Tesouro Selic.</p><p><b>Bolsa:</b> você compra pedacinhos de empresas, as ações. O valor sobe e desce muito. Aqui, usamos o Ibovespa, a média das maiores empresas.</p><p><b>Juros:</b> o que você ganha por emprestar o seu dinheiro.</p><p><b>Inflação:</b> a subida dos preços. Com ela, o mesmo dinheiro compra menos.</p></details>
+<details><summary>De onde vêm os dados?</summary><p><a href="https://www3.bcb.gov.br/sgspub/">Banco Central</a>: inflação (IPCA, série 433) e juros (Selic, série 4390). <a href="http://www.ipeadata.gov.br/">Ipeadata</a>: bolsa (Ibovespa). De julho de 1994 a outubro de 2026.</p><p>Estudos de base: Bengen (1994); Cooley, Hubbard e Walz (1998); Guyton e Klinger (2006); Pereira e Perlin (2023); Anarkulova e outros (2025).</p><p>Qualquer pessoa pode refazer as contas: <a href="https://github.com/feliperibeirosc/taxa-de-retirada-segura-brasil" rel="noopener">o código e os dados estão no GitHub</a>.</p></details>
+</div>
+</section>
+<footer class="w">Versão de teste. Material educativo: não é recomendação de investimento, e o resultado não é garantia. A página só conta visitas, de forma anônima. Quer conferir as contas? <a href="https://github.com/feliperibeirosc/taxa-de-retirada-segura-brasil" rel="noopener">O código é aberto</a>.<br>Grupo G04, disciplina Projeto Dirigido, Universidade Federal do ABC (UFABC), 2026.</footer>
+<a id="mini" href="#res" aria-hidden="true" tabindex="-1"></a>
+
+<script id="dados" type="application/json">%%DADOS%%</script>
+<script>%%PONTOS%%</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('dados').textContent),$=i=>document.getElementById(i);
+const bin=atob(D.pct),P=new Uint16Array(bin.length/2);for(let i=0;i<P.length;i++)P[i]=bin.charCodeAt(2*i)|bin.charCodeAt(2*i+1)<<8;
+const PESOS=[0,25,50,75,100],ANOS=[30,40,50],NT=61;
+const pctl=(c,t,ano,q)=>ano?Math.expm1(P[((c*NT+t)*50+ano-1)*3+q]/4000):1;
+const rs=v=>'R$\u00a0'+Math.round(v).toLocaleString('pt-BR');
+const curto=v=>v>=1e9?'R$\u00a0'+(v/1e9).toLocaleString('pt-BR',{maximumFractionDigits:1})+' bi':v>=1e6?'R$\u00a0'+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:v<1e7?1:0})+' mi':v>=1e3?'R$\u00a0'+Math.round(v/1e3).toLocaleString('pt-BR')+' mil':rs(v);
+const pc=(v,d=1)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d})+'%';
+const p1=v=>v.toFixed(1).replace('.',',')+'%';
+const lerN=i=>+$(i).value.replace(/[^\d,]/g,'').replace(',','.')||0;
+const mil=n=>n.toLocaleString('pt-BR');
+const cem=s=>Math.floor(s/100);
+const deCem=s=>s>9900&&s<1e4?'mais de 99':s<100?(s?'menos de 1':'0'):''+cem(s);
+$('anos').innerHTML=ANOS.map((a,i)=>`<label><input type="radio" name="anos" id="a${a}" value="${i}" ${i?'':'checked'}>${a}</label>`).join('');
+$('peso').innerHTML=PESOS.map((p,i)=>`<label><input type="radio" name="peso" id="p${p}" value="${i}" ${p==0?'checked':''}>${p}%</label>`).join('');
+$('gente').innerHTML=PONTOS.pessoas(0,{extra:'g20'})+PONTOS.pessoas(0,{col:10,extra:'g10'});
+$('tema').addEventListener('click',()=>{const r=document.documentElement,c=r.dataset.theme==='dark';r.dataset.theme=c?'light':'dark';$('tema').textContent=c?'Tema escuro':'Tema claro'});
+const gente=s=>deCem(s)+' de 100';
+function segura(a){let i=NT-1;while(i>=0&&a[i]<9500)i--;return i<0?null:(20+i)/10}
+let E={};
+{const f=ANOS.map((a,h)=>[a,segura(D.suc[1][2][h]),segura(D.suc[0][2][h]),segura(D.suc[2][2][h])]),z=v=>p1(v).replace('%','');
+$('resp').innerHTML=f.map(x=>`<div><b>${z(x[1])} a ${p1(x[2])}</b>para durar ${x[0]} anos</div>`).join('');$('nosso').textContent=`${z(f[0][1])} a ${p1(f[0][2])}`;
+$('respx').textContent=`É quanto tirar no primeiro ano, com tudo na renda fixa. Para durar 30 anos, são de R$ ${Math.floor(1e5*f[0][1]/1200)} a R$ ${Math.floor(1e5*f[0][2]/1200)} por mês para cada R$ 100\u00a0mil. Atenção: com juros como os de 2010 para cá, o número de 30 anos cai para ${p1(f[0][3])}.`.replace(/R\$ /g,()=>'R$\u00a0')}
+
+function estado(){
+  const v=n=>+document.querySelector(`[name=${n}]:checked`).value;
+  const W=lerN('pat'),G=lerN('gas'),h=v('anos'),w=v('peso'),flx=v('flx'),liq=+$('liq').checked;
+  const r=W?1200*G/W:0,k=Math.max(0,Math.ceil(r*10-20-1e-6));
+  return {W,G,h,w,flx,liq,r,k,c:(w*2+liq)*2+flx,ok:W>0&&G>0,alto:k>60,baixo:r<2-1e-9};
+}
+
+function tela(){
+  const e=E=estado(),S=D.suc[0][e.c][e.h],anos=ANOS[e.h],vale=e.ok&&!e.alto,s=vale?S[e.k]:0,n=cem(s),t=(20+e.k)/10,m=segura(S),W=e.W,maior=m&&W?Math.floor(W*m/1200):0;
+  $('cartx').textContent=['Tudo na renda fixa, que é mais estável.','A maior parte na renda fixa, que é mais estável, e um pouco na bolsa.','Metade na bolsa, que sobe e desce muito, e metade na renda fixa, que é mais estável.','A maior parte na bolsa, que sobe e desce muito.','Tudo na bolsa, que sobe e desce muito.'][e.w];
+  $('idade').textContent=`Por exemplo: parar de trabalhar aos ${90-anos} e ter dinheiro até os 90.`;
+  $('regra').textContent=e.flx?'Uma vez por ano, você tira 10% a menos se o dinheiro estiver acabando rápido, ou 10% a mais se estiver sobrando.':'Você tira sempre o mesmo valor, que só sobe para acompanhar a inflação.';
+  $('taxa').textContent=!e.ok?'':e.alto?'Isso é mais de 8% do seu dinheiro por ano.':`No primeiro ano, isso dá ${pc(e.r,2)} do seu dinheiro.`+(e.baixo?` O menor valor que testamos é 2% (${rs(W*.02/12)} por mês), e o resultado é o dele.`:Math.abs(e.r-t)>.002?` Usamos o resultado de ${pc(t)} (${rs(W*t/1200)} por mês), o valor testado logo acima.`:'');
+  document.querySelectorAll('#gente svg').forEach(x=>PONTOS.acender(x,n));
+  $('num').textContent=vale?n:'?';
+  $('de').textContent=vale?`${n==1?'pessoa teria':s>9900&&s<1e4?'pessoas ou mais teriam':'pessoas teriam'} dinheiro até o fim dos ${anos} anos`:'';
+  let f='';
+  if(!e.ok)f='Preencha quanto você vai ter guardado e quanto quer tirar por mês.';
+  else if(e.alto)f=`Tirar ${rs(e.G)} por mês é muito para esse dinheiro: passa do máximo que testamos, que é 8% ao ano. Tente até ${rs(Math.floor(W*.08/12))} por mês.`;
+  else{
+    f=s===1e4?'O dinheiro não acabou para ninguém neste teste.':s>9900?'Para menos de 1 em cada 100, o dinheiro acabaria antes.':n==99?'Para a outra, o dinheiro acabaria antes.':n?`Para as outras ${100-n}, o dinheiro acabaria antes.`:s?'Para mais de 99 em cada 100, o dinheiro acabaria antes.':'O dinheiro acabaria antes para todas.';
+    if(e.flx){const g=D.gas[e.w*2+e.liq][e.h],a=g[0][e.k],b=g[1][e.k];
+      f+=b>.005&&b<.995?` Mas há um preço: para as 5 com mais aperto, o valor por mês cairia para ${rs(b*e.G)} ou menos em algum momento.`:a>.005&&a<.995?` Mas há um preço: para metade das pessoas, o valor por mês cairia para ${rs(a*e.G)} ou menos em algum momento.`:''}
+  }
+  $('frase').textContent=f;
+  $('sel').textContent=!vale?'':s>=9500?'Este plano passou no teste: o dinheiro dura para pelo menos 95 de cada 100.':'Este plano não passou no teste, que pede pelo menos 95 de cada 100. '+(maior?`Começando com ${rs(maior)} por mês, passaria.`:'Com tanto dinheiro na bolsa, nenhum valor que testamos passou.');
+  $('exata').textContent=vale?`Conta exata: deu certo em ${mil(s)} de 10.000 simulações. É um teste com dados do passado, não uma garantia.`:'';
+  $('mini').textContent=vale?`Resultado: dura para ${s>9900&&s<1e4?'mais de 99':deCem(s)} de 100 pessoas`:'Ajuste os valores';
+  const J=[['Juros altos, como no passado','média de 1994 a 2026: 8,1% ao ano acima da inflação'],['Juros um pouco menores','6,1% ao ano acima da inflação'],['Juros como os de 2010 para cá','4,1% ao ano acima da inflação']];
+  $('jur').innerHTML=J.map((j,i)=>{const x=vale?D.suc[i][e.c][e.h][e.k]:0;return `<div class="lin"><span>${j[0]}<small>${j[1]}</small></span><b>${vale?gente(x):'–'}</b><span class="bar"><i style="width:${x/100}%"></i></span></div>`}).join('')+(e.w==4?'<p class="aj">Com tudo na bolsa, os juros da renda fixa não mudam o resultado.</p>':'');
+  const ms=[0,1,2].map(x=>segura(D.suc[x][e.c][e.h])),[hi,lo,al]=ms,pm=v=>rs(Math.floor(W*v/1200)),onde=['tudo na renda fixa','um quarto na bolsa','metade na bolsa','três quartos na bolsa','tudo na bolsa'][e.w],mais=v=>v>=8?' ou mais':'';
+  $('tq').innerHTML=!W?'Preencha quanto você vai ter guardado.':hi==null?`<b>Nenhum valor passou</b>com ${rs(W)} por ${anos} anos, ${onde}. O menor valor testado foi ${pm(2)} por mês.`:`<b>${lo==null?'Até '+pm(hi):lo==hi?pm(hi)+mais(hi):'De '+pm(lo)+' a '+pm(hi)+mais(hi)}</b>por mês, no começo, com ${rs(W)} por ${anos} anos, ${onde}`;
+  // no valor flexível, o maior valor que passa só passa porque o saque é cortado nos anos ruins: mostra o tamanho do corte
+  const aperto=v=>{if(!e.flx||v==null)return '';const g=D.gas[e.w*2+e.liq][e.h],i=Math.round(v*10-20),b=g[1][i],a=g[0][i],x=b>.005&&b<.995?[b,'as 5 pessoas com mais aperto, de cada 100, teriam']:a>.005&&a<.995?[a,'metade das pessoas teria']:0;
+    return x?`<p class="ver">O valor flexível tem um preço: começando com ${pm(v)} por mês, ${x[1]} de baixar para ${rs(x[0]*Math.floor(W*v/1200))} ou menos em algum momento.</p>`:''};
+  const mx=Math.max((hi||2)*1.3,Math.min(e.r,14)*1.12),passa=vale?[0,1,2].map(x=>D.suc[x][e.c][e.h][e.k]>=9500):[],pos=Math.min(98,Math.max(1,Math.min(e.r,14)/mx*100));
+  $('esc').innerHTML=!W||hi==null?'':`<div class="tr"><div class="zs"><i class="z1" style="width:${(al||0)/mx*100}%"></i><i class="z2" style="width:${(hi-(al||0))/mx*100}%"></i><i class="z3"></i></div>${e.G?`<div class="vc" style="left:${pos}%;--x:-${pos}%"><span>Você quer ${rs(e.G)}</span></div>`:''}</div>
+<p class="lg">${al==null?'':`<span><i class="z1"></i>até ${pm(al)}: passa nas três situações</span>`}${al==hi?'':`<span><i class="z2"></i>até ${pm(hi)}: depende dos juros</span>`}<span><i class="z3"></i>acima de ${pm(hi)}: ${hi>=8?'não testado':'não passa'}</span></p>
+${e.G?`<p class="ver">${passa[2]?`Tirar ${rs(e.G)} por mês passa no teste nas três situações.`:passa[1]?`Tirar ${rs(e.G)} por mês passa no teste, mas não se os juros forem como os de 2010 para cá.`:passa[0]?`Tirar ${rs(e.G)} por mês só passa no teste se os juros forem altos, como no passado.`:`Tirar ${rs(e.G)} por mês não passa no teste em nenhuma situação.`}</p>`:''}${aperto(hi)}`;
+  $('ops').innerHTML=!W||hi==null?'':[['Alerta: juros como os de 2010 para cá',al],['Juros um pouco menores',lo],['Juros altos, como no passado',hi]].map(([r,v])=>`<div><span>${r}</span>${v==null?`<b>–</b><small>nem ${pm(2)} por mês passou</small>`:`<b>${pm(v)}${mais(v)}</b><small>${p1(v)} ao ano${v>=8?', o máximo testado':''}</small><button type="button" class="bt" data-v="${Math.floor(W*v/1200)}">Testar</button>`}</div>`).join('');
+  $('r4').innerHTML=W?`<b>${e.flx?'Começando com 4% ao ano':'E pela regra dos 4%'}?</b> Seriam ${pm(4)} por mês, e o dinheiro duraria para ${gente(S[20])} pessoas.`:'';
+  // a meta de quem está começando usa sempre o valor fixo: com o flexível, o valor por mês não fica garantido
+  const [fh,fl]=[0,1].map(x=>segura(D.suc[x][e.c-e.flx][e.h]));
+  $('meta').innerHTML=e.G&&fl!=null?`<b>Está começando a guardar?</b> Para tirar ${rs(e.G)} por mês${e.flx?', sem precisar baixar esse valor':''}, a meta é juntar ${fl==fh?'cerca de '+curto(e.G*1200/fh):'de '+curto(e.G*1200/fh)+' a '+curto(e.G*1200/fl)}, em dinheiro de hoje.`:'';
+  // em telas estreitas, o CSS esconde os <i> ("R$" e "ao ano"), que já estão no título da tabela
+  const rm='<i>R$ </i>',cemMil=v=>Math.floor(1e5*v/1200),aa='<i> ao ano</i>',R=['Nada','Um quarto','Metade','Três quartos','Tudo'];
+  $('tab').innerHTML=R.map((r,i)=>`<tr class="${i==e.w?'on':''}"><th scope="row">${r}</th>${ANOS.map((a,h)=>{const c=(i*2+1)*2,lo=segura(D.suc[1][c][h]),hi=segura(D.suc[0][c][h]),al=segura(D.suc[2][c][h]),av=`<small>alerta: <span>${al==null?'menos de 2%':p1(al)}</span></small>`;return hi==null?`<td>menos de <span>${rm}167</span><small>menos de 2%${aa}</small></td>`:lo==null?`<td>até <span>${rm}${cemMil(hi)}</span><small>até ${p1(hi)}${aa}</small>${av}</td>`:`<td><span>${rm}${cemMil(lo)} a ${cemMil(hi)}</span><small><span>${p1(lo).replace('%','')} a ${p1(hi)}</span>${aa}</small>${av}</td>`}).join('')}</tr>`).join('');
+  grafico();
+}
+
+const g=$('g'),S0=()=>{const r=$('ano'),N=ANOS[E.h];if(+r.max!==N){r.max=N;r.value=N}return +r.value};
+function grafico(ano){
+  const e=E,W=g.clientWidth,H=g.clientHeight;if(!W)return;
+  if(!e.ok||e.alto){g.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Sem resultado para estes valores</text>`;$('dica').textContent='';return}
+  const N=ANOS[e.h],L=84,R=12,T=26,B=30;
+  const x=a=>L+(W-L-R)*a/N,q=(a,j)=>pctl(e.c,e.k,a,j);
+  const A=[...Array(N+1).keys()],top=3*Math.ceil(Math.max(1,...A.map(a=>q(a,1)*1.04/3)));
+  const y=v=>T+(H-T-B)*(1-Math.min(v,top)/top),pt=(a,j)=>x(a).toFixed(1)+','+y(q(a,j)).toFixed(1);
+  let o=[0,1,2,3].map(i=>i*top/3).map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${v?.6:1.5}"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${curto(v*e.W)}</text>`).join('');
+  o+=`<polygon points="${A.map(a=>pt(a,2)).join(' ')} ${A.slice().reverse().map(a=>pt(a,0)).join(' ')}" fill="var(--band)"/>`;
+  o+=`<line x1="${L}" x2="${W-R}" y1="${y(1)}" y2="${y(1)}" stroke="var(--t2)" stroke-dasharray="4 5"/>`;
+  o+=`<polyline points="${A.map(a=>pt(a,1)).join(' ')}" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>`;
+  // em telas estreitas, os rótulos encolhem e o eixo marca só o começo, o meio e o fim; nas demais, some o rótulo que bateria nos das pontas
+  const est=W<420;
+  o+=A.filter(a=>!a||a==N||(est?a==N/2:a%10==0&&x(a)-27>L+56&&x(a)+27<W-R-60)).map(a=>`<text x="${x(a)}" y="${H-8}" text-anchor="${a==N?'end':a?'middle':'start'}">${!a?'começo':est&&a<N?a:a+' anos'}</text>`).join('');
+  const am=Math.round(N*.6),sobe=q(am,1)>=q(am-4,1);o+=`<text class="k2" x="${x(am)+(sobe?-14:14)}" y="${Math.max(T+16,y(q(am,1))-8)}" text-anchor="${sobe?'end':'start'}">${est?'meio':'resultado do meio'}</text>`;
+  if(A.some(a=>q(a,2)>top))o+=`<text x="${W-R}" y="15" text-anchor="end">${est?'continua acima ↑':'a faixa continua acima do gráfico ↑'}</text>`;
+  ano??=S0();if(ano<N)o+=`<line x1="${x(ano)}" x2="${x(ano)}" y1="${T}" y2="${H-B}" stroke="var(--line2)"/>`+[0,1,2].map(j=>q(ano,j)<=top?`<circle cx="${x(ano)}" cy="${y(q(ano,j))}" r="5" fill="var(--text)" stroke="var(--bg2)" stroke-width="2"/>`:'').join('');
+  g.innerHTML=o;
+  const a=ano;
+  $('dica').textContent=`${a?'Depois de '+a+(a>1?' anos':' ano'):'No começo'}: no meio, restariam ${q(a,1)<=.0005?'R$ 0':curto(q(a,1)*e.W)}. Com menos sorte, ${q(a,0)<=.0005?'R$ 0':curto(q(a,0)*e.W)}. Com mais sorte, ${curto(q(a,2)*e.W)}.`;
+}
+g.addEventListener('pointermove',v=>{const b=g.getBoundingClientRect(),N=ANOS[E.h];$('ano').value=Math.round((v.clientX-b.left-84)/(b.width-96)*N);grafico()});
+$('ano').addEventListener('input',()=>grafico());
+for(const i of ['pat','gas'])$(i).addEventListener('input',v=>{const t=v.target,fim=t.value.length-t.selectionEnd,[x,...c]=t.value.replace(/[^\d,]/g,'').split(','),d=x.slice(0,11);t.value=d?(+d).toLocaleString('pt-BR')+(c.length?','+c.join('').slice(0,2):''):'';const p=Math.max(0,t.value.length-fim);t.setSelectionRange(p,p)});
+$('f').addEventListener('input',tela);
+$('ops').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;$('gas').value=(+b.dataset.v).toLocaleString('pt-BR');tela();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
+{const V=[['1-quanto-sao-4','Quanto são 4%?','49 segundos'],['2-de-onde-veio-a-regra','De onde saiu a regra?','52 segundos'],['3-por-que-o-brasil-e-diferente','Regra dos EUA serve no Brasil?','49 segundos'],['4-o-numero-do-brasil','Qual é o número do Brasil?','1 minuto e 16'],['5-o-que-encolhe-o-dinheiro','O que encolhe o dinheiro?','56 segundos'],['6-como-usar-o-simulador','Como usar o simulador','56 segundos']];
+const base=location.protocol==='file:'?'pecas/videos/':'videos/',dlg=$('dlg'),vid=$('vid');let n=0;
+const abre=k=>{n=k;$('vtit').textContent=`${k+1}. ${V[k][1]}`;vid.src=base+V[k][0]+'.mp4';$('vant').disabled=!k;$('vprox').disabled=k==V.length-1;if(!dlg.open)dlg.showModal();vid.play().catch(()=>{})};
+$('vids').innerHTML=V.map((v,i)=>`<button type="button" data-k="${i}"><span class="ca"><img src="${base}capas/${v[0]}.jpg" alt="" loading="lazy" width="540" height="630"></span><span class="tx">${i+1}. ${v[1]}<small>${v[2]}</small></span></button>`).join('');
+$('vids').addEventListener('click',e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.k)});
+$('vids').querySelector('img').addEventListener('error',()=>{$('videos').hidden=$('lvid').hidden=true});
+$('vant').onclick=()=>abre(n-1);$('vprox').onclick=()=>abre(n+1);$('vfim').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{vid.pause();vid.removeAttribute('src');vid.load()})}
+$('f').addEventListener('submit',v=>v.preventDefault());
+const ro=new ResizeObserver(()=>grafico());ro.observe(g);
+const mini=()=>$('mini').classList.toggle('v',$('num').getBoundingClientRect().top>innerHeight&&$('f').getBoundingClientRect().top<innerHeight*.7);addEventListener('scroll',mini,{passive:true});mini();
+tela();
+}
+</script>
+</body>
+</html>

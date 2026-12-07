@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Imagem que aparece quando o endereço do site é compartilhado</title><link rel="stylesheet" href="base.css"><script src="pontos.js"></script>
+<style>
+body{width:1200px;height:630px;background:var(--bg);overflow:hidden;position:relative;isolation:isolate;padding:66px 72px 60px;display:flex;flex-direction:column;justify-content:space-between}
+body::before{content:'';position:absolute;z-index:-1;width:1200px;height:1200px;right:-380px;top:-470px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent)}
+h1{font-size:96px}
+footer{display:flex;justify-content:space-between;align-items:end;gap:60px}
+p{font:400 33px/1.35 Inter;color:var(--t2);margin-bottom:12px}
+b{font:450 29px "Geist Mono";color:var(--text)}
+#g{width:470px;flex:none}
+.gente{display:block;width:100%;height:auto;fill:var(--dot)}
+.gente g.f{fill:none;stroke:var(--text);stroke-width:1.6;opacity:.4}
+</style></head><body>
+<h1><span>Quanto tirar por mês</span>sem o dinheiro acabar?</h1>
+<footer><div><p>Simulador gratuito, com dados do Brasil.</p><b>aposentadoria.moonphase.com.br</b></div><div id="g"></div></footer>
+<script>document.getElementById('g').innerHTML=PONTOS.pessoas(95)</script>
+</body></html>
