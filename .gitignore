@@ -1,6 +1,7 @@
 # Vão para o repositório só o código, os dados públicos, os resultados e o simulador pronto.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/LICENSE
 !/simulador.html
