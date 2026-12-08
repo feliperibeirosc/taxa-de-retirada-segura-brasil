@@ -1,4 +1,5 @@
 // node visual/gerar.mjs                      : carrosséis (PNG) das peças 1 a 5 em ../../pecas/carrosseis e ../publicar/site/og.png
+// node visual/gerar.mjs qr                   : folha com o QR code e o endereço do site em ../../E3-G04-qr-code.pdf
 // node visual/gerar.mjs 4                    : vídeo narrado da peça 4 em ../../pecas/videos (precisa do ffmpeg)
 // node visual/gerar.mjs 4 pasta 3 20 45      : só fotos de amostra nesses segundos
 import {abrir} from './captura.mjs';
@@ -7,7 +8,10 @@ import {writeFileSync,mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const raiz=fileURLToPath(new URL('../../pecas/',import.meta.url)),audio=fileURLToPath(new URL('../audio/',import.meta.url));
 const [v,pasta,...am]=process.argv.slice(2),n=await abrir(),url=new URL('cenas.html',import.meta.url).href,esp=t=>new Promise(r=>setTimeout(r,t));
-if(!v){
+if(v==='qr'){
+  await n.ir(new URL('qr.html',import.meta.url).href);
+  writeFileSync(fileURLToPath(new URL('../../E3-G04-qr-code.pdf',import.meta.url)),Buffer.from((await n.cmd('Page.printToPDF',{printBackground:true,preferCSSPageSize:true})).data,'base64'));
+}else if(!v){
   await n.tamanho(1080,1350);await n.ir(url);await esp(900);
   await n.js(`document.head.insertAdjacentHTML('beforeend','<style id=med>.q::before{display:none}</style>')`);
   const qs=await n.js(`[...document.querySelectorAll('.q')].map(s=>({id:s.id,nome:PECAS[s.id[1]].nome,y:s.offsetTop,estouro:Math.max(s.scrollHeight-s.clientHeight,...[...s.querySelectorAll('.m')].map(m=>m.scrollHeight-m.clientHeight)),larg:s.scrollWidth-s.clientWidth}))`);

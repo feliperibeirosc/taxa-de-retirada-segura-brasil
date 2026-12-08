@@ -18,6 +18,14 @@ Aqui estão o código das contas, os dados públicos usados, os resultados e a p
 
 Com dinheiro na bolsa, o número cai. O simulador mostra todas as combinações.
 
+## Modo "Juntar dinheiro"
+
+O simulador também responde à pergunta de quem está começando: quanto guardar por mês para parar de trabalhar em certa idade e tirar um valor por mês até os 90 anos? A conta (`codigo/visual/juntar.js`) roda no navegador e simula a vida inteira em 5 mil trajetórias, com os mesmos dados e o mesmo tipo de sorteio.
+
+- O resultado principal usa juros 2 pontos abaixo da média de 1994 a 2026, por cautela, porque o prazo é longo. Os outros dois cenários também aparecem.
+- O valor guardado e o valor tirado acompanham a inflação. O imposto incide sobre todo o ganho acumulado, na hora de tirar.
+- Simplificação: com bolsa e renda fixa juntas, a divisão é refeita todo mês, sem imposto. No modo "Usar o que juntei", ela é refeita uma vez por ano, com imposto. Com as mesmas trajetórias, por 30 anos, isso melhora o resultado em cerca de 1 pessoa em 100 perto do limite do teste e em até 4 nos planos mais arriscados.
+
 ## Como a conta é feita
 
 - **Dados:** 388 meses, de julho de 1994 a outubro de 2026, de inflação (IPCA), renda fixa (Selic) e bolsa (Ibovespa).
@@ -35,6 +43,7 @@ cd codigo
 python baixar_dados.py            # baixa as séries públicas
 python simulacao.py               # cerca de 4 minutos; grava resultados/
 python testes/conferir_motor.py   # compara com uma segunda implementação
+python testes/conferir_juntar.py   # o mesmo, para o modo "Juntar dinheiro" (precisa de Node)
 python montar_simulador.py        # gera ../simulador.html
 ```
 
@@ -45,6 +54,7 @@ Com os mesmos dados, o `resultados/resultados.json` sai idêntico ao que está a
 - Com rendimento zero, a taxa de 3,3% dura 30 anos e a de 3,4% não, como manda a conta (1/30).
 - Com dados dos Estados Unidos de 1928 a 1995, com metade em ações e metade em títulos, a taxa de 4% durou em 37 de 39 períodos de 30 anos (94,9%), perto dos 95% de Cooley, Hubbard e Walz (1998).
 - Uma segunda implementação, escrita de outra forma, deu os mesmos meses de falha em 960 trajetórias.
+- No modo "Juntar dinheiro", uma segunda implementação deu o mesmo número de sucessos em oito planos, com 5 mil trajetórias cada.
 
 ## O que tem em cada pasta
 
@@ -53,7 +63,7 @@ Com os mesmos dados, o `resultados/resultados.json` sai idêntico ao que está a
 | `simulador.html` | O simulador pronto, em um arquivo só. Abre sem internet |
 | `codigo/simulacao.py` | Base de dados, simulações e validações |
 | `codigo/montar_simulador.py` | Junta o modelo da página e a grade de resultados |
-| `codigo/testes/` | A segunda implementação, usada na conferência |
+| `codigo/testes/` | As segundas implementações, usadas na conferência |
 | `codigo/dados/` | Séries públicas, baixadas em 6 de dezembro de 2026 |
 | `codigo/resultados/` | Resultados completos (`resultados.json`), a grade do simulador (`grade.csv`) e a base mensal |
 | `codigo/visual/` | Modelo da página do simulador e gerador dos carrosséis e vídeos |

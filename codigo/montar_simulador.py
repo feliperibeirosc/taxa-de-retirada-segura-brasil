@@ -32,7 +32,12 @@ with open(AQUI / "resultados" / "grade.csv", "w", newline="", encoding="utf-8") 
                 for t, n in zip(R["taxas"], suc[j][c][h]):
                     e.writerow([nome, w, l, fl, anos, t, n])
 
-dados = {"suc": suc, "gas": gas, "pct": base64.b64encode(cod.astype("<u2").tobytes()).decode()}
+# base mensal, para a conta do modo "Juntar dinheiro", que roda no navegador
+with open(AQUI / "resultados" / "base_mensal.csv", encoding="utf-8") as f:
+    linhas = list(csv.DictReader(f))
+base = {k: [float(x[c]) for x in linhas] for k, c in (("ipca", "ipca"), ("selic", "selic_nominal"), ("ibov", "ibov_nominal"))}
+
+dados = {"suc": suc, "gas": gas, "base": base, "pct": base64.b64encode(cod.astype("<u2").tobytes()).decode()}
 
 pagina = (AQUI / "visual" / "simulador_modelo.html").read_text(encoding="utf-8")
 fontes = "\n".join(
@@ -40,6 +45,7 @@ fontes = "\n".join(
     f"{base64.b64encode((AQUI / 'visual' / arq).read_bytes()).decode()}) format('woff2')}}"
     for nome, arq in (("Outfit", "outfit.woff2"), ("Inter", "inter.woff2"), ("'Geist Mono'", "geist-mono.woff2")))
 pagina = (pagina.replace("%%FONTES%%", fontes).replace("%%DADOS%%", json.dumps(dados, separators=(",", ":")))
-          .replace("%%PONTOS%%", (AQUI / "visual" / "pontos.js").read_text(encoding="utf-8")))
+          .replace("%%PONTOS%%", (AQUI / "visual" / "pontos.js").read_text(encoding="utf-8"))
+          .replace("%%JUNTAR%%", (AQUI / "visual" / "juntar.js").read_text(encoding="utf-8")))
 (AQUI.parent / "simulador.html").write_text(pagina, encoding="utf-8", newline="\n")
 print(f"simulador.html: {len(pagina) / 1024:.0f} KB")

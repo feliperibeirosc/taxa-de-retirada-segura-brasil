@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meu dinheiro dura?</title>
-<meta name="description" content="Responda 4 perguntas e veja se o seu dinheiro duraria até o fim da aposentadoria, com dados do Brasil.">
+<meta name="description" content="Veja quanto guardar por mês, para juntar dinheiro, ou quanto tirar por mês, sem ele acabar. Com dados do Brasil.">
 <meta name="theme-color" content="#040506">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -45,7 +45,7 @@ header p{margin:0;color:var(--t2);font-size:16px}
 .k{font:450 13px/1.3 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin:0}
 main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
 form,#res,.cx{border:1px solid var(--line);border-radius:28px;background:var(--bg2);padding:clamp(20px,2.6vw,34px)}
-form{display:grid;gap:20px;align-content:start}
+form,.grupo{display:grid;gap:20px;align-content:start}
 label.t,legend{display:block;font-weight:550;margin-bottom:8px;padding:0}
 fieldset{border:0;margin:0;padding:0}
 .din{display:flex;align-items:center;border:1px solid var(--line2);border-radius:18px;background:var(--s2);padding-left:18px;color:var(--t2)}
@@ -141,6 +141,21 @@ svg text.k2{fill:var(--text);font-weight:600;paint-order:stroke;stroke:var(--ban
 #resp b{display:block;font:500 clamp(27px,3.3vw,44px)/1.05 var(--d);letter-spacing:-.04em;color:var(--text);white-space:nowrap}
 #respx{margin:0;font-size:15px;color:var(--t2)}
 .chama{margin:34px 0 8px}
+.chama i{font-style:normal}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.par .din{padding:0 16px 0 18px}
+.par .din input{padding:0 8px 0 0}
+.par .aj{grid-column:1/-1;margin:-6px 0 0}
+.seg label{text-align:center;line-height:1.2}
+.tirar.j{display:flex;flex-direction:column}
+.tirar.j #ops{margin-top:26px}
+.tirar.j #esc{order:1;margin:26px 0 0}
+.tirar.j .pe{display:none}
+#rj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:auto 0}
+#rj:empty{display:none}
+#rj div{border:1px solid var(--line);border-radius:20px;background:var(--s2);padding:16px 18px;font-size:15px;line-height:1.4;color:var(--t2)}
+#rj b{display:block;font:500 clamp(26px,2.6vw,34px)/1.15 var(--d);letter-spacing:-.035em;color:var(--text);margin:2px 0 6px}
+#rj span{color:var(--text);font-weight:550}
 section{padding-block:clamp(64px,8vw,110px) 0}
 .cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:26px}
 .cab p{margin:0;color:var(--t2)}
@@ -173,7 +188,7 @@ header,main,.duo,.cab,.faq,.resp,.tcab,.pe{grid-template-columns:minmax(0,1fr)}
 footer{padding-bottom:90px}
 }
 @media(max-width:600px){#ops{grid-template-columns:minmax(0,1fr)}#ops>div{grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:16px}#ops>div>*{grid-column:1}#ops .bt{grid-column:2;grid-row:1/4;margin:0}#vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){#resp{grid-template-columns:1fr;gap:12px}#resp div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-direction:row-reverse}.lin{gap:12px}.lin b{font-size:21px}.g20{display:none}.g10{display:block;max-width:300px}.lin small{font-size:14px}th,td{padding-inline:4px;white-space:normal}#tab i{display:none}#tab small{font-size:13px}.tb{table-layout:fixed}.tb th:first-child{width:21%}.fig{height:280px}.nav{padding-left:18px;font-size:14px}.nav .bt{padding:0 12px;font-size:14px}}
+@media(max-width:480px){#rj{grid-template-columns:minmax(0,1fr)}.seg{font-size:15px}#resp{grid-template-columns:1fr;gap:12px}#resp div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-direction:row-reverse}.lin{gap:12px}.lin b{font-size:21px}.g20{display:none}.g10{display:block;max-width:300px}.lin small{font-size:14px}th,td{padding-inline:4px;white-space:normal}#tab i{display:none}#tab small{font-size:13px}.tb{table-layout:fixed}.tb th:first-child{width:21%}.fig{height:280px}.nav{padding-left:18px;font-size:14px}.nav .bt{padding:0 12px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -185,17 +200,28 @@ footer{padding-bottom:90px}
 <p>Nos Estados Unidos, a dica é tirar 4% das economias no primeiro ano da aposentadoria. Nós calculamos o número do Brasil.</p>
 </header>
 <div class="w"><div class="cx resp"><div id="resp"></div><p id="respx"></p></div>
-<h2 class="chama"><span>E para você?</span> Responda 4 perguntas.</h2>
+<h2 class="chama"><span>E para você?</span> <i id="nperg">Responda 4 perguntas.</i></h2>
 <p class="aj" style="margin:0 0 18px">O simulador mostra o que aconteceria com 100 pessoas que fizessem o mesmo plano que o seu. É de graça e não guarda nada do que você digita.</p></div>
 
 <main class="w">
 <form id="f" autocomplete="off">
+<fieldset><legend>O que você quer fazer?</legend><div class="seg"><label><input type="radio" name="modo" id="usar" value="0" checked>Usar o que juntei</label><label><input type="radio" name="modo" id="juntar" value="1">Juntar dinheiro</label></div></fieldset>
+<div class="grupo" id="qj" hidden>
+<div class="par"><div><label class="t" for="ida"><span class="n">1</span>Sua idade</label><div class="din"><input id="ida" inputmode="numeric" maxlength="2" value="20">anos</div></div>
+<div><label class="t" for="par"><span class="n">2</span>Parar aos</label><div class="din"><input id="par" inputmode="numeric" maxlength="2" value="60" aria-describedby="ajp">anos</div></div>
+<p class="aj" id="ajp"></p></div>
+<div><label class="t" for="ja"><span class="n">3</span>Quanto você já tem guardado?</label><div class="din">R$<input id="ja" inputmode="decimal" value="0"></div></div>
+<div><label class="t" for="gua"><span class="n">4</span>Quanto consegue guardar por mês?</label><div class="din">R$<input id="gua" inputmode="decimal" value="300"></div></div>
+<div><label class="t" for="alvo"><span class="n">5</span>Quanto quer tirar por mês quando parar?</label><div class="din">R$<input id="alvo" inputmode="decimal" value="2.000"></div><p class="aj" id="ajj"></p></div>
+</div>
+<div class="grupo" id="qa">
 <div><label class="t" for="pat"><span class="n">1</span>Quanto você vai ter guardado?</label><div class="din">R$<input id="pat" inputmode="decimal" value="300.000"></div></div>
 <div><label class="t" for="gas"><span class="n">2</span>Quanto quer tirar por mês?</label><div class="din">R$<input id="gas" inputmode="decimal" value="1.000"></div><p class="aj" id="taxa"></p></div>
 <fieldset><legend><span class="n">3</span>Por quantos anos o dinheiro precisa durar?</legend><div class="seg" id="anos"></div><p class="aj" id="idade"></p></fieldset>
-<fieldset><legend><span class="n">4</span>Quanto do dinheiro fica na bolsa?</legend><div class="seg" id="peso"></div><p class="aj" id="cartx"></p></fieldset>
+</div>
+<fieldset><legend><span class="n" id="n4">4</span>Quanto do dinheiro fica na bolsa?</legend><div class="seg" id="peso"></div><p class="aj" id="cartx"></p></fieldset>
 <details class="mais"><summary>Mais opções</summary><div>
-<fieldset><legend>Como você vai tirar o dinheiro?</legend><div class="seg"><label><input type="radio" name="flx" id="flx0" value="0" checked>Valor fixo</label><label><input type="radio" name="flx" id="flx1" value="1">Valor flexível</label></div><p class="aj" id="regra"></p></fieldset>
+<fieldset id="qflx"><legend>Como você vai tirar o dinheiro?</legend><div class="seg"><label><input type="radio" name="flx" id="flx0" value="0" checked>Valor fixo</label><label><input type="radio" name="flx" id="flx1" value="1">Valor flexível</label></div><p class="aj" id="regra"></p></fieldset>
 <div><label class="ck"><input type="checkbox" id="liq" checked>Descontar impostos e taxas</label><p class="aj" style="margin:0">Imposto de 15% sobre o ganho e taxa de 0,5% ao ano.</p></div>
 </div></details>
 </form>
@@ -204,13 +230,14 @@ footer{padding-bottom:90px}
 <div class="topo" aria-live="polite"><span id="num"></span><div id="de"></div></div>
 <div id="gente"></div>
 <p id="frase"></p>
+<div id="rj"></div>
 <p id="sel"></p>
 <p id="exata"></p>
 </div>
 </main>
 
-<div class="w" style="margin-top:14px"><div class="cx tirar">
-<div class="tcab"><h2><span>Quanto dá</span> para tirar?</h2><p id="tq"></p></div>
+<div class="w" style="margin-top:14px"><div class="cx tirar" id="tir">
+<div class="tcab"><h2 id="tt"></h2><p id="tq"></p></div>
 <div id="esc"></div>
 <div id="ops"></div>
 <div class="pe"><p id="r4"></p><p id="meta"></p></div>
@@ -227,7 +254,7 @@ footer{padding-bottom:90px}
 <h2><span>O que acontece com o dinheiro</span> ao longo dos anos</h2>
 <p class="aj">A linha mostra o resultado do meio. A faixa mostra 90 de cada 100 pessoas: ficam de fora as 5 com mais sorte e as 5 com menos sorte em cada ano. Tudo em dinheiro de hoje.</p>
 <div class="fig"><svg id="g" role="img" aria-label="Gráfico do dinheiro ao longo dos anos"></svg></div>
-<label class="t" for="ano" style="margin:12px 0 0">Escolha o ano</label><input type="range" id="ano" min="0" max="30" value="30">
+<label class="t" for="ano" id="anot" style="margin:12px 0 0">Escolha o ano</label><input type="range" id="ano" min="0" max="30" value="30">
 <p id="dica" aria-live="polite"></p>
 </div>
 <div class="cx">
@@ -259,6 +286,7 @@ footer{padding-bottom:90px}
 <details open><summary>O que é a regra dos 4%?</summary><p>É uma dica que nasceu nos Estados Unidos: no primeiro ano da aposentadoria, tire 4% do que você guardou. Nos anos seguintes, aumente esse valor só para acompanhar a inflação.</p><p>Exemplo: quem tem R$&nbsp;300 mil tira R$&nbsp;12 mil no primeiro ano, ou R$&nbsp;1.000 por mês. Este projeto calculou qual é o número do Brasil.</p></details>
 <details><summary>O que é “passar no teste”?</summary><p>É quando o dinheiro dura até o fim para pelo menos 95 de cada 100 pessoas. O maior valor que passa tem um nome técnico: <b>taxa de retirada segura</b>. “Segura” quer dizer com pouco risco, e não sem risco.</p></details>
 <details><summary>Como vocês fizeram a conta?</summary><p>O computador sorteia pedaços da história do Brasil, com a bolsa, os juros e a inflação de cada mês, e monta 10 mil futuros possíveis. Isso se chama simulação. Em cada futuro, ele tira o seu dinheiro todo mês e vê se dura até o fim. Aqui, mostramos o resultado como se fossem 100 pessoas.</p></details>
+<details><summary>E a conta de quem vai juntar dinheiro?</summary><p>O computador faz a conta da vida inteira: você guarda todo mês até parar de trabalhar e depois tira todo mês até os 90 anos. Ele repete isso em 5 mil futuros possíveis, com os mesmos dados. O valor que você guarda sobe junto com a inflação.</p><p>Como são muitos anos, o resultado principal usa juros 2 pontos abaixo da média do passado. É um jeito de ter mais cuidado: ninguém sabe se os juros vão continuar altos por tanto tempo.</p><p>Para quem mistura bolsa e renda fixa, a conta supõe que a divisão é ajustada todo mês, sem pagar imposto por isso.</p></details>
 <details><summary>Posso confiar no resultado?</summary><p>Ele serve para comparar planos, não para prever o futuro. Temos só 32 anos de dados, e ninguém sabe como serão os juros e a bolsa daqui para a frente.</p><p>A conta também não inclui a aposentadoria do INSS, gastos de surpresa nem quantos anos cada pessoa vai viver. O imposto é simplificado.</p></details>
 <details><summary>O que são renda fixa, bolsa, juros e inflação?</summary><p><b>Renda fixa:</b> você empresta dinheiro ao governo ou a um banco e recebe juros. Aqui, usamos a taxa Selic, a mesma do Tesouro Selic.</p><p><b>Bolsa:</b> você compra pedacinhos de empresas, as ações. O valor sobe e desce muito. Aqui, usamos o Ibovespa, a média das maiores empresas.</p><p><b>Juros:</b> o que você ganha por emprestar o seu dinheiro.</p><p><b>Inflação:</b> a subida dos preços. Com ela, o mesmo dinheiro compra menos.</p></details>
 <details><summary>De onde vêm os dados?</summary><p><a href="https://www3.bcb.gov.br/sgspub/">Banco Central</a>: inflação (IPCA, série 433) e juros (Selic, série 4390). <a href="http://www.ipeadata.gov.br/">Ipeadata</a>: bolsa (Ibovespa). De julho de 1994 a outubro de 2026.</p><p>Estudos de base: Bengen (1994); Cooley, Hubbard e Walz (1998); Guyton e Klinger (2006); Pereira e Perlin (2023); Anarkulova e outros (2025).</p><p>Qualquer pessoa pode refazer as contas: <a href="https://github.com/feliperibeirosc/taxa-de-retirada-segura-brasil" rel="noopener">o código e os dados estão no GitHub</a>.</p></details>
@@ -269,6 +297,7 @@ footer{padding-bottom:90px}
 
 <script id="dados" type="application/json">%%DADOS%%</script>
 <script>%%PONTOS%%</script>
+<script>%%JUNTAR%%</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('dados').textContent),$=i=>document.getElementById(i);
@@ -301,20 +330,68 @@ function estado(){
   return {W,G,h,w,flx,liq,r,k,c:(w*2+liq)*2+flx,ok:W>0&&G>0,alto:k>60,baixo:r<2-1e-9};
 }
 
+const CART=['Tudo na renda fixa, que é mais estável.','A maior parte na renda fixa, que é mais estável, e um pouco na bolsa.','Metade na bolsa, que sobe e desce muito, e metade na renda fixa, que é mais estável.','A maior parte na bolsa, que sobe e desce muito.','Tudo na bolsa, que sobe e desce muito.'];
+const JUROS=[['Juros altos, como no passado','média de 1994 a 2026: 8,1% ao ano acima da inflação'],['Juros um pouco menores','6,1% ao ano acima da inflação'],['Juros como os de 2010 para cá','4,1% ao ano acima da inflação']];
+const quantos=(n,muitos)=>n==1?'pessoa teria':muitos?'pessoas ou mais teriam':'pessoas teriam';
+const faltou=(n,s,tot)=>s===tot?'O dinheiro não acabou para ninguém neste teste.':s>tot*.99?'Para menos de 1 em cada 100, o dinheiro acabaria antes.':n==99?'Para a outra, o dinheiro acabaria antes.':n?`Para as outras ${100-n}, o dinheiro acabaria antes.`:s?'Para mais de 99 em cada 100, o dinheiro acabaria antes.':'O dinheiro acabaria antes para todas.';
+const modoJ=()=>$('juntar').checked;
 function tela(){
+  const j=modoJ();
+  $('qj').hidden=!j;$('qa').hidden=$('qflx').hidden=j;$('n4').textContent=j?6:4;$('nperg').textContent=`Responda ${j?6:4} perguntas.`;
+  $('tt').innerHTML=j?'<span>Quanto guardar</span> por mês?':'<span>Quanto dá</span> para tirar?';$('anot').textContent=j?'Escolha a idade':'Escolha o ano';
+  $('tir').classList.toggle('j',j);$('rj').innerHTML='';
+  $('cartx').textContent=CART[+document.querySelector('[name=peso]:checked').value];
+  j?telaJ():telaA();
+}
+
+// modo "Juntar dinheiro": a conta roda aqui no aparelho (juntar.js). O resultado principal usa juros 2 pontos menores, por cautela.
+const FIM=90;
+function telaJ(){
+  const w=+document.querySelector('[name=peso]:checked').value,liq=+$('liq').checked,id=lerN('ida'),pa=lerN('par'),Z=lerN('ja'),M=lerN('gua'),G=lerN('alvo'),anos=pa-id;
+  const erro=!(id>=14&&id<=75)?'Preencha a sua idade, de 14 a 75 anos.':!(pa>id&&pa<=85)?`Preencha com que idade quer parar, de ${id+1} a 85 anos.`:!G?'Preencha quanto quer tirar por mês quando parar.':'';
+  const passo=anos>=25?10:anos>=15?5:anos>=9?3:0,atrasos=passo?[0,passo,2*passo]:[0];
+  const R=erro?[]:[0,2,4].map((menos,i)=>JUNTAR.simular(D.base,{w:PESOS[w]/100,liq,menos,n:12*anos,t:12*(FIM-pa),Z,M,G,atrasos:i==1?atrasos.map(a=>12*a):[0],anual:i==1}));
+  // arredonda para cima, para o valor sugerido passar no teste
+  const cima=v=>{v+=.01;const p=v<1e3?5:v<1e4?10:100;return v<.02?0:Math.ceil(v/p)*p},baixo=v=>{const p=v<1e3?5:v<1e4?10:100;return Math.floor(v/p)*p};
+  const T=JUNTAR.N,r=R[1],s=r?r.sucessos:0,S=s*1e4/T,n=cem(S),ok=r&&s>=T*.95,Q=R.map(x=>cima(x.guardar[0]));
+  const vale=!erro,onde=['tudo na renda fixa','um quarto na bolsa','metade na bolsa','três quartos na bolsa','tudo na bolsa'][w];
+  $('ajp').textContent=erro&&!(id>=14&&id<=75&&pa>id&&pa<=85)?erro:`Você guarda por ${anos} ano${anos>1?'s':''}, para de trabalhar aos ${pa} e usa o dinheiro até os ${FIM}.`;
+  $('ajj').textContent='Pense nos preços de hoje. Os valores que você guarda e tira sobem junto com a inflação.';
+  document.querySelectorAll('#gente svg').forEach(x=>PONTOS.acender(x,n));
+  $('num').textContent=vale?n:'?';
+  $('de').textContent=vale?`${quantos(n,S>9900&&S<1e4)} dinheiro dos ${pa} até os ${FIM} anos`:'';
+  $('frase').textContent=erro||faltou(n,s,T);
+  $('sel').textContent=!vale?'':ok?'Este plano passou no teste: o dinheiro dura para pelo menos 95 de cada 100.':`Este plano não passou no teste, que pede pelo menos 95 de cada 100. Guardando ${rs(Q[1])} por mês, passaria.`;
+  $('exata').textContent=vale?`Conta exata: deu certo em ${mil(s)} de ${mil(T)} simulações, com juros um pouco menores que os do passado. É um teste, não uma garantia.`:'';
+  $('mini').textContent=vale?`Resultado: dura para ${deCem(S)} de 100 pessoas`:'Ajuste os valores';
+  $('jur').innerHTML=JUROS.map((j,i)=>{const x=vale?R[i].sucessos*1e4/T:0;return `<div class="lin"><span>${j[0]}<small>${j[1]}${i==1?'. É o resultado principal':''}</small></span><b>${vale?gente(x):'–'}</b><span class="bar"><i style="width:${x/100}%"></i></span></div>`}).join('')+(w==4?'<p class="aj">Com tudo na bolsa, os juros da renda fixa não mudam o resultado.</p>':'');
+  if(!vale){$('tq').textContent=erro;$('esc').innerHTML=$('ops').innerHTML=''}
+  else{
+    const quando=`dos ${id} aos ${pa} anos, para tirar ${rs(G)} por mês até os ${FIM}, ${onde}`;
+    $('tq').innerHTML=Q[1]?`<b>${Q[0]==Q[1]?rs(Q[1]):Q[0]?`De ${rs(Q[0])} a ${rs(Q[1])}`:'Até '+rs(Q[1])}</b>por mês, ${quando}.${Q[0]==Q[1]?"":" Depende dos juros."}`:`<b>Nada a mais</b>O que você já tem guardado passa no teste para tirar ${rs(G)} por mês dos ${pa} até os ${FIM} anos, ${onde}`;
+    const at=r.guardar.map(cima),mx=Math.max(...at);
+    $('esc').innerHTML=passo&&at[0]?`<p class="ver" style="margin-bottom:12px"><b>E se você começar depois?</b> O valor por mês sobe muito, porque o dinheiro tem menos tempo para render. Veja com juros um pouco menores:</p>`+at.map((v,i)=>`<div class="lin"><span>${i?`Começando aos ${id+i*passo}`:`Começando agora, aos ${id}`}</span><b>${rs(v)}</b><span class="bar"><i style="width:${v/mx*100}%"></i></span></div>`).join(''):'';
+    $('ops').innerHTML=[2,1,0].map(i=>`<div><span>${i==2?'Alerta: juros como os de 2010 para cá':JUROS[i][0]}</span><b>${rs(Q[i])}</b><small>por mês, para passar no teste</small><button type="button" class="bt" data-v="${Q[i]}">Testar</button></div>`).join('');
+    const meio=r.pct[anos][1],bolso=Z+M*12*anos,tt=baixo(r.teto);
+    $('rj').innerHTML=M||Z?`<div><span>Aos ${pa} anos, você teria</span><b>${curto(meio)}</b>no resultado do meio, em dinheiro de hoje. Do seu bolso, ${curto(bolso)}${meio>bolso*1.1?'. O resto vem do rendimento':''}.</div><div><span>Daria para tirar</span><b>${tt?'até '+rs(tt):'quase nada'}</b>por mês, dos ${pa} aos ${FIM} anos, e passar no teste.</div>`:'';
+  }
+  E=vale?{ok:1,N:FIM-id,W:1,q:(a,i)=>r.pct[a][i],id,para:anos}:{ok:0,N:30};
+  tabela(w);grafico();
+}
+
+function telaA(){
   const e=E=estado(),S=D.suc[0][e.c][e.h],anos=ANOS[e.h],vale=e.ok&&!e.alto,s=vale?S[e.k]:0,n=cem(s),t=(20+e.k)/10,m=segura(S),W=e.W,maior=m&&W?Math.floor(W*m/1200):0;
-  $('cartx').textContent=['Tudo na renda fixa, que é mais estável.','A maior parte na renda fixa, que é mais estável, e um pouco na bolsa.','Metade na bolsa, que sobe e desce muito, e metade na renda fixa, que é mais estável.','A maior parte na bolsa, que sobe e desce muito.','Tudo na bolsa, que sobe e desce muito.'][e.w];
   $('idade').textContent=`Por exemplo: parar de trabalhar aos ${90-anos} e ter dinheiro até os 90.`;
   $('regra').textContent=e.flx?'Uma vez por ano, você tira 10% a menos se o dinheiro estiver acabando rápido, ou 10% a mais se estiver sobrando.':'Você tira sempre o mesmo valor, que só sobe para acompanhar a inflação.';
   $('taxa').textContent=!e.ok?'':e.alto?'Isso é mais de 8% do seu dinheiro por ano.':`No primeiro ano, isso dá ${pc(e.r,2)} do seu dinheiro.`+(e.baixo?` O menor valor que testamos é 2% (${rs(W*.02/12)} por mês), e o resultado é o dele.`:Math.abs(e.r-t)>.002?` Usamos o resultado de ${pc(t)} (${rs(W*t/1200)} por mês), o valor testado logo acima.`:'');
   document.querySelectorAll('#gente svg').forEach(x=>PONTOS.acender(x,n));
   $('num').textContent=vale?n:'?';
-  $('de').textContent=vale?`${n==1?'pessoa teria':s>9900&&s<1e4?'pessoas ou mais teriam':'pessoas teriam'} dinheiro até o fim dos ${anos} anos`:'';
+  $('de').textContent=vale?`${quantos(n,s>9900&&s<1e4)} dinheiro até o fim dos ${anos} anos`:'';
   let f='';
   if(!e.ok)f='Preencha quanto você vai ter guardado e quanto quer tirar por mês.';
   else if(e.alto)f=`Tirar ${rs(e.G)} por mês é muito para esse dinheiro: passa do máximo que testamos, que é 8% ao ano. Tente até ${rs(Math.floor(W*.08/12))} por mês.`;
   else{
-    f=s===1e4?'O dinheiro não acabou para ninguém neste teste.':s>9900?'Para menos de 1 em cada 100, o dinheiro acabaria antes.':n==99?'Para a outra, o dinheiro acabaria antes.':n?`Para as outras ${100-n}, o dinheiro acabaria antes.`:s?'Para mais de 99 em cada 100, o dinheiro acabaria antes.':'O dinheiro acabaria antes para todas.';
+    f=faltou(n,s,1e4);
     if(e.flx){const g=D.gas[e.w*2+e.liq][e.h],a=g[0][e.k],b=g[1][e.k];
       f+=b>.005&&b<.995?` Mas há um preço: para as 5 com mais aperto, o valor por mês cairia para ${rs(b*e.G)} ou menos em algum momento.`:a>.005&&a<.995?` Mas há um preço: para metade das pessoas, o valor por mês cairia para ${rs(a*e.G)} ou menos em algum momento.`:''}
   }
@@ -322,8 +399,7 @@ function tela(){
   $('sel').textContent=!vale?'':s>=9500?'Este plano passou no teste: o dinheiro dura para pelo menos 95 de cada 100.':'Este plano não passou no teste, que pede pelo menos 95 de cada 100. '+(maior?`Começando com ${rs(maior)} por mês, passaria.`:'Com tanto dinheiro na bolsa, nenhum valor que testamos passou.');
   $('exata').textContent=vale?`Conta exata: deu certo em ${mil(s)} de 10.000 simulações. É um teste com dados do passado, não uma garantia.`:'';
   $('mini').textContent=vale?`Resultado: dura para ${s>9900&&s<1e4?'mais de 99':deCem(s)} de 100 pessoas`:'Ajuste os valores';
-  const J=[['Juros altos, como no passado','média de 1994 a 2026: 8,1% ao ano acima da inflação'],['Juros um pouco menores','6,1% ao ano acima da inflação'],['Juros como os de 2010 para cá','4,1% ao ano acima da inflação']];
-  $('jur').innerHTML=J.map((j,i)=>{const x=vale?D.suc[i][e.c][e.h][e.k]:0;return `<div class="lin"><span>${j[0]}<small>${j[1]}</small></span><b>${vale?gente(x):'–'}</b><span class="bar"><i style="width:${x/100}%"></i></span></div>`}).join('')+(e.w==4?'<p class="aj">Com tudo na bolsa, os juros da renda fixa não mudam o resultado.</p>':'');
+  $('jur').innerHTML=JUROS.map((j,i)=>{const x=vale?D.suc[i][e.c][e.h][e.k]:0;return `<div class="lin"><span>${j[0]}<small>${j[1]}</small></span><b>${vale?gente(x):'–'}</b><span class="bar"><i style="width:${x/100}%"></i></span></div>`}).join('')+(e.w==4?'<p class="aj">Com tudo na bolsa, os juros da renda fixa não mudam o resultado.</p>':'');
   const ms=[0,1,2].map(x=>segura(D.suc[x][e.c][e.h])),[hi,lo,al]=ms,pm=v=>rs(Math.floor(W*v/1200)),onde=['tudo na renda fixa','um quarto na bolsa','metade na bolsa','três quartos na bolsa','tudo na bolsa'][e.w],mais=v=>v>=8?' ou mais':'';
   $('tq').innerHTML=!W?'Preencha quanto você vai ter guardado.':hi==null?`<b>Nenhum valor passou</b>com ${rs(W)} por ${anos} anos, ${onde}. O menor valor testado foi ${pm(2)} por mês.`:`<b>${lo==null?'Até '+pm(hi):lo==hi?pm(hi)+mais(hi):'De '+pm(lo)+' a '+pm(hi)+mais(hi)}</b>por mês, no começo, com ${rs(W)} por ${anos} anos, ${onde}`;
   // no valor flexível, o maior valor que passa só passa porque o saque é cortado nos anos ruins: mostra o tamanho do corte
@@ -337,40 +413,47 @@ ${e.G?`<p class="ver">${passa[2]?`Tirar ${rs(e.G)} por mês passa no teste nas t
   $('r4').innerHTML=W?`<b>${e.flx?'Começando com 4% ao ano':'E pela regra dos 4%'}?</b> Seriam ${pm(4)} por mês, e o dinheiro duraria para ${gente(S[20])} pessoas.`:'';
   // a meta de quem está começando usa sempre o valor fixo: com o flexível, o valor por mês não fica garantido
   const [fh,fl]=[0,1].map(x=>segura(D.suc[x][e.c-e.flx][e.h]));
-  $('meta').innerHTML=e.G&&fl!=null?`<b>Está começando a guardar?</b> Para tirar ${rs(e.G)} por mês${e.flx?', sem precisar baixar esse valor':''}, a meta é juntar ${fl==fh?'cerca de '+curto(e.G*1200/fh):'de '+curto(e.G*1200/fh)+' a '+curto(e.G*1200/fl)}, em dinheiro de hoje.`:'';
-  // em telas estreitas, o CSS esconde os <i> ("R$" e "ao ano"), que já estão no título da tabela
-  const rm='<i>R$ </i>',cemMil=v=>Math.floor(1e5*v/1200),aa='<i> ao ano</i>',R=['Nada','Um quarto','Metade','Três quartos','Tudo'];
-  $('tab').innerHTML=R.map((r,i)=>`<tr class="${i==e.w?'on':''}"><th scope="row">${r}</th>${ANOS.map((a,h)=>{const c=(i*2+1)*2,lo=segura(D.suc[1][c][h]),hi=segura(D.suc[0][c][h]),al=segura(D.suc[2][c][h]),av=`<small>alerta: <span>${al==null?'menos de 2%':p1(al)}</span></small>`;return hi==null?`<td>menos de <span>${rm}167</span><small>menos de 2%${aa}</small></td>`:lo==null?`<td>até <span>${rm}${cemMil(hi)}</span><small>até ${p1(hi)}${aa}</small>${av}</td>`:`<td><span>${rm}${cemMil(lo)} a ${cemMil(hi)}</span><small><span>${p1(lo).replace('%','')} a ${p1(hi)}</span>${aa}</small>${av}</td>`}).join('')}</tr>`).join('');
-  grafico();
+  $('meta').innerHTML=e.G&&fl!=null?`<b>Está começando a guardar?</b> Para tirar ${rs(e.G)} por mês${e.flx?', sem precisar baixar esse valor':''}, a meta é juntar ${fl==fh?'cerca de '+curto(e.G*1200/fh):'de '+curto(e.G*1200/fh)+' a '+curto(e.G*1200/fl)}, em dinheiro de hoje. <a href="#f">Veja quanto guardar por mês</a>.`:'';
+  E.N=anos;E.q=(a,j)=>pctl(e.c,e.k,a,j);
+  tabela(e.w);grafico();
 }
 
-const g=$('g'),S0=()=>{const r=$('ano'),N=ANOS[E.h];if(+r.max!==N){r.max=N;r.value=N}return +r.value};
+function tabela(w){
+  // em telas estreitas, o CSS esconde os <i> ("R$" e "ao ano"), que já estão no título da tabela
+  const rm='<i>R$ </i>',cemMil=v=>Math.floor(1e5*v/1200),aa='<i> ao ano</i>',R=['Nada','Um quarto','Metade','Três quartos','Tudo'];
+  $('tab').innerHTML=R.map((r,i)=>`<tr class="${i==w?'on':''}"><th scope="row">${r}</th>${ANOS.map((a,h)=>{const c=(i*2+1)*2,lo=segura(D.suc[1][c][h]),hi=segura(D.suc[0][c][h]),al=segura(D.suc[2][c][h]),av=`<small>alerta: <span>${al==null?'menos de 2%':p1(al)}</span></small>`;return hi==null?`<td>menos de <span>${rm}167</span><small>menos de 2%${aa}</small></td>`:lo==null?`<td>até <span>${rm}${cemMil(hi)}</span><small>até ${p1(hi)}${aa}</small>${av}</td>`:`<td><span>${rm}${cemMil(lo)} a ${cemMil(hi)}</span><small><span>${p1(lo).replace('%','')} a ${p1(hi)}</span>${aa}</small>${av}</td>`}).join('')}</tr>`).join('');
+}
+
+const g=$('g'),S0=()=>{const r=$('ano'),N=E.N,k=N+'|'+E.para;if(r.dataset.k!==k){r.dataset.k=k;r.max=N;r.value=E.para||N}return +r.value};
 function grafico(ano){
   const e=E,W=g.clientWidth,H=g.clientHeight;if(!W)return;
   if(!e.ok||e.alto){g.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Sem resultado para estes valores</text>`;$('dica').textContent='';return}
-  const N=ANOS[e.h],L=84,R=12,T=26,B=30;
-  const x=a=>L+(W-L-R)*a/N,q=(a,j)=>pctl(e.c,e.k,a,j);
-  const A=[...Array(N+1).keys()],top=3*Math.ceil(Math.max(1,...A.map(a=>q(a,1)*1.04/3)));
+  const N=e.N,J=e.para,L=84,R=12,T=26,B=30;
+  const x=a=>L+(W-L-R)*a/N,q=e.q;
+  const A=[...Array(N+1).keys()],alt=Math.max(...A.map(a=>q(a,1)*1.04/3)),p10=10**Math.floor(Math.log10(alt||1)),top=J?3*p10*([1,1.5,2,2.5,3,4,5,6,8].find(v=>v*p10>=alt)||10):3*Math.ceil(Math.max(1,alt));
   const y=v=>T+(H-T-B)*(1-Math.min(v,top)/top),pt=(a,j)=>x(a).toFixed(1)+','+y(q(a,j)).toFixed(1);
   let o=[0,1,2,3].map(i=>i*top/3).map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${v?.6:1.5}"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${curto(v*e.W)}</text>`).join('');
   o+=`<polygon points="${A.map(a=>pt(a,2)).join(' ')} ${A.slice().reverse().map(a=>pt(a,0)).join(' ')}" fill="var(--band)"/>`;
-  o+=`<line x1="${L}" x2="${W-R}" y1="${y(1)}" y2="${y(1)}" stroke="var(--t2)" stroke-dasharray="4 5"/>`;
+  o+=J?`<line x1="${x(J)}" x2="${x(J)}" y1="${T}" y2="${H-B}" stroke="var(--t2)" stroke-dasharray="4 5"/>`:`<line x1="${L}" x2="${W-R}" y1="${y(1)}" y2="${y(1)}" stroke="var(--t2)" stroke-dasharray="4 5"/>`;
   o+=`<polyline points="${A.map(a=>pt(a,1)).join(' ')}" fill="none" stroke="var(--text)" stroke-width="3" stroke-linejoin="round"/>`;
   // em telas estreitas, os rótulos encolhem e o eixo marca só o começo, o meio e o fim; nas demais, some o rótulo que bateria nos das pontas
   const est=W<420;
-  o+=A.filter(a=>!a||a==N||(est?a==N/2:a%10==0&&x(a)-27>L+56&&x(a)+27<W-R-60)).map(a=>`<text x="${x(a)}" y="${H-8}" text-anchor="${a==N?'end':a?'middle':'start'}">${!a?'começo':est&&a<N?a:a+' anos'}</text>`).join('');
-  const am=Math.round(N*.6),sobe=q(am,1)>=q(am-4,1);o+=`<text class="k2" x="${x(am)+(sobe?-14:14)}" y="${Math.max(T+16,y(q(am,1))-8)}" text-anchor="${sobe?'end':'start'}">${est?'meio':'resultado do meio'}</text>`;
+  o+=J?[0,J,N].filter(a=>a!=J||x(a)-(est?12:30)>L+54&&x(a)+(est?12:30)<W-R-54).map(a=>`<text x="${x(a)}" y="${H-8}" text-anchor="${a==N?'end':a?'middle':'start'}">${e.id+a}${est&&a==J?'':' anos'}</text>`).join(''):A.filter(a=>!a||a==N||(est?a==N/2:a%10==0&&x(a)-27>L+56&&x(a)+27<W-R-60)).map(a=>`<text x="${x(a)}" y="${H-8}" text-anchor="${a==N?'end':a?'middle':'start'}">${!a?'começo':est&&a<N?a:a+' anos'}</text>`).join('');
+  const am=Math.round(J?J*.8:N*.6),sobe=q(am,1)>=q(Math.max(0,am-4),1);o+=`<text class="k2" x="${x(am)+(sobe?-14:14)}" y="${Math.max(T+16,y(q(am,1))-8)}" text-anchor="${sobe?'end':'start'}">${est?'meio':'resultado do meio'}</text>`;
   if(A.some(a=>q(a,2)>top))o+=`<text x="${W-R}" y="15" text-anchor="end">${est?'continua acima ↑':'a faixa continua acima do gráfico ↑'}</text>`;
   ano??=S0();if(ano<N)o+=`<line x1="${x(ano)}" x2="${x(ano)}" y1="${T}" y2="${H-B}" stroke="var(--line2)"/>`+[0,1,2].map(j=>q(ano,j)<=top?`<circle cx="${x(ano)}" cy="${y(q(ano,j))}" r="5" fill="var(--text)" stroke="var(--bg2)" stroke-width="2"/>`:'').join('');
   g.innerHTML=o;
   const a=ano;
-  $('dica').textContent=`${a?'Depois de '+a+(a>1?' anos':' ano'):'No começo'}: no meio, restariam ${q(a,1)<=.0005?'R$ 0':curto(q(a,1)*e.W)}. Com menos sorte, ${q(a,0)<=.0005?'R$ 0':curto(q(a,0)*e.W)}. Com mais sorte, ${curto(q(a,2)*e.W)}.`;
+  const din=j=>q(a,j)*e.W<.5||q(a,j)<=.0005?'R$\u00a00':curto(q(a,j)*e.W);
+  $('dica').textContent=J?`Aos ${e.id+a} anos: no meio, você teria ${din(1)}. Com menos sorte, ${din(0)}. Com mais sorte, ${din(2)}.`:`${a?'Depois de '+a+(a>1?' anos':' ano'):'No começo'}: no meio, restariam ${q(a,1)<=.0005?'R$ 0':curto(q(a,1)*e.W)}. Com menos sorte, ${q(a,0)<=.0005?'R$ 0':curto(q(a,0)*e.W)}. Com mais sorte, ${curto(q(a,2)*e.W)}.`;
 }
-g.addEventListener('pointermove',v=>{const b=g.getBoundingClientRect(),N=ANOS[E.h];$('ano').value=Math.round((v.clientX-b.left-84)/(b.width-96)*N);grafico()});
+g.addEventListener('pointermove',v=>{const b=g.getBoundingClientRect(),N=E.N;$('ano').value=Math.round((v.clientX-b.left-84)/(b.width-96)*N);grafico()});
 $('ano').addEventListener('input',()=>grafico());
-for(const i of ['pat','gas'])$(i).addEventListener('input',v=>{const t=v.target,fim=t.value.length-t.selectionEnd,[x,...c]=t.value.replace(/[^\d,]/g,'').split(','),d=x.slice(0,11);t.value=d?(+d).toLocaleString('pt-BR')+(c.length?','+c.join('').slice(0,2):''):'';const p=Math.max(0,t.value.length-fim);t.setSelectionRange(p,p)});
-$('f').addEventListener('input',tela);
-$('ops').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;$('gas').value=(+b.dataset.v).toLocaleString('pt-BR');tela();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
+for(const i of ['ida','par'])$(i).addEventListener('input',v=>{v.target.value=v.target.value.replace(/\D/g,'')});
+for(const i of ['pat','gas','ja','gua','alvo'])$(i).addEventListener('input',v=>{const t=v.target,fim=t.value.length-t.selectionEnd,[x,...c]=t.value.replace(/[^\d,]/g,'').split(','),d=x.slice(0,11);t.value=d?(+d).toLocaleString('pt-BR')+(c.length?','+c.join('').slice(0,2):''):'';const p=Math.max(0,t.value.length-fim);t.setSelectionRange(p,p)});
+let esp;$('f').addEventListener('input',v=>{clearTimeout(esp);if(modoJ()&&v.target.type==='text')esp=setTimeout(tela,180);else tela()});
+$('meta').addEventListener('click',v=>{if(v.target.closest('a')){v.preventDefault();$('juntar').checked=true;tela();$('f').scrollIntoView({block:'start'})}});
+$('ops').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;$(modoJ()?'gua':'gas').value=(+b.dataset.v).toLocaleString('pt-BR');tela();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
 {const V=[['1-quanto-sao-4','Quanto são 4%?','49 segundos'],['2-de-onde-veio-a-regra','De onde saiu a regra?','52 segundos'],['3-por-que-o-brasil-e-diferente','Regra dos EUA serve no Brasil?','49 segundos'],['4-o-numero-do-brasil','Qual é o número do Brasil?','1 minuto e 16'],['5-o-que-encolhe-o-dinheiro','O que encolhe o dinheiro?','56 segundos'],['6-como-usar-o-simulador','Como usar o simulador','56 segundos']];
 const base=location.protocol==='file:'?'pecas/videos/':'videos/',dlg=$('dlg'),vid=$('vid');let n=0;
 const abre=k=>{n=k;$('vtit').textContent=`${k+1}. ${V[k][1]}`;vid.src=base+V[k][0]+'.mp4';$('vant').disabled=!k;$('vprox').disabled=k==V.length-1;if(!dlg.open)dlg.showModal();vid.play().catch(()=>{})};
